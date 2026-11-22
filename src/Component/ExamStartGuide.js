@@ -57,44 +57,44 @@ function StudentDashboard() {
   }, []);
 
   // Start Exam Handler
-const handleStartExam = async () => {
-  if (!guidelineRead) {
-    alert("Please read and accept the guidelines before starting the exam.");
-    return;
-  }
+  const handleStartExam = async () => {
+    if (!guidelineRead) {
+      alert("Please read and accept the guidelines before starting the exam.");
+      return;
+    }
 
-  const studentId = localStorage.getItem("student_id");
+    const studentId = localStorage.getItem("student_id");
 
-  // const res = await fetch(`${API_BASE}/start-exam`, {
-  //   method: "POST",
-  //   body: new URLSearchParams({
-  //     exam_id: activeExam.exam_id,
-  //     student_id: studentId,
-  //   }),
-  // });
+    // const res = await fetch(`${API_BASE}/start-exam`, {
+    //   method: "POST",
+    //   body: new URLSearchParams({
+    //     exam_id: activeExam.exam_id,
+    //     student_id: studentId,
+    //   }),
+    // });
 
-  const res = await fetch(`${API_BASE}/start-exam`, {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/x-www-form-urlencoded",
-  },
-  body: new URLSearchParams({
-    exam_id: examId || activeExam?.exam_id?.toString(),
-    student_id: studentId,
-  }),
-});
+    const res = await fetch(`${API_BASE}/start-exam`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        exam_id: examId || activeExam?.exam_id?.toString(),
+        student_id: studentId,
+      }),
+    });
 
 
-  const data = await res.json();
+    const data = await res.json();
 
-  if (data.error) {
-    alert(data.error);  // 🚫 Show backend block message
-    return;             // ❌ Do NOT navigate
-  }
+    if (data.error) {
+      alert(data.error);  // 🚫 Show backend block message
+      return;             // ❌ Do NOT navigate
+    }
 
-  // Exam allowed → enter exam
-  navigate(`/exam/${activeExam.exam_id}`);
-};
+    // Exam allowed → enter exam
+    navigate(`/exam/${activeExam.exam_id}`);
+  };
 
 
 
@@ -112,7 +112,7 @@ const handleStartExam = async () => {
 
       {/* ====================== GUIDELINES BOX ====================== */}
       <div className="guideline-box">
-        <h4>General Instructions during Examination</h4>
+        {/* <h4>General Instructions during Examination</h4>
 
         <p>Please read the following instructions carefully:</p>
 
@@ -202,17 +202,159 @@ const handleStartExam = async () => {
             Read each question carefully before answering. Follow all instructions during the exam for
             submitting your answers.
           </li>
-        </ol>
+        </ol> */}
+
+
+
+        
+          <h4>General Instructions during Examination</h4>
+
+          <p>Please read the following instructions carefully:</p>
+
+          <ol>
+            <li>
+              Total duration of the GATE GEOMATICS (GE) Unit Wise Mock Test
+              is <strong>150 minutes (2.5 hours)</strong>.
+            </li>
+
+            <li>
+              The clock will be set at the server. The countdown timer at
+              the top right corner of the screen will display the remaining
+              time available to complete the examination. The timer will
+              continue even if the tab is minimized. When the timer reaches
+              zero, the examination will automatically submit and cannot
+              be reattempted.
+            </li>
+
+            <li>
+              The <strong>Gate Calculator</strong> is available during
+              the examination.
+            </li>
+
+            <li>
+              The Question Palette displayed on the right side of the screen
+              will show the status of each question. You can navigate directly
+              to any question by clicking on its question number.
+            </li>
+
+            <li>
+              This question paper includes the following topic(s):
+              <ul>
+                <li>
+                  <strong>Part A: Common – Engineering Mathematics and
+                    Basic Geomatics (Compulsory to all candidates)</strong>
+                </li>
+                <li>
+                  40 Questions (20 questions × 1 mark + 20 questions ×
+                  2 marks) for a total of 60 marks.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              The total number of questions is <strong>40</strong>,
+              carrying a maximum of <strong>60 marks</strong>.
+            </li>
+
+            <li>
+              <strong>Marking Scheme:</strong>
+              <ul>
+                <li>
+                  1-mark MCQ → 1/3 mark will be deducted for every
+                  incorrect response.
+                </li>
+                <li>
+                  2-mark MCQ → 2/3 mark will be deducted for every
+                  incorrect response.
+                </li>
+                <li>No negative marking for MSQ and NAT questions.</li>
+                <li>No marks will be awarded for unanswered questions.</li>
+              </ul>
+            </li>
+
+            <li>
+              <strong>To answer a question:</strong>
+              <ul>
+                <li>
+                  Click on the question number in the Question Palette
+                  to navigate directly to that question.
+                </li>
+
+                <li>
+                  Select an answer:
+                  <ul>
+                    <li>
+                      <strong>MCQ:</strong> Select one option by clicking
+                      on the corresponding bubble.
+                    </li>
+                    <li>
+                      <strong>MSQ:</strong> Select one or more correct
+                      options by clicking on the corresponding checkboxes.
+                    </li>
+                    <li>
+                      <strong>NAT:</strong> Enter a numerical answer
+                      using the keypad.
+                    </li>
+                  </ul>
+                </li>
+
+                <li>
+                  Click <strong>Save & Next</strong> to save your answer
+                  and move to the next question.
+                </li>
+
+                <li>
+                  Click <strong>Mark for Review & Next</strong> to save
+                  your answer and mark the question for review.
+                </li>
+
+                <li>
+                  Click <strong>Clear Response</strong> to deselect
+                  the chosen option(s).
+                </li>
+              </ul>
+
+              <p>
+                <strong>Note:</strong> Mark for Review indicates that
+                you would like to review a question later. If a question
+                is answered but marked for review, the answer will still
+                be considered for evaluation unless its status is modified.
+              </p>
+            </li>
+
+            <li>
+              Do not refresh or close the examination window during
+              the examination.
+            </li>
+
+            <li>
+              Read each question carefully before answering. Follow
+              the instructions provided during the examination for
+              submitting your answers.
+            </li>
+          </ol>
+
+          {/* Checkbox */}
+          <label style={{ marginTop: "12px", display: "block" }}>
+            <input
+              type="checkbox"
+              checked={guidelineRead}
+              onChange={() => setGuidelineRead(!guidelineRead)}
+            />
+            &nbsp; I have read and understood the guidelines.
+          </label>
+        
+
 
         {/* Checkbox */}
-        <label style={{ marginTop: "12px", display: "block" }}>
+        {/* <label style={{ marginTop: "12px", display: "block" }}>
           <input
             type="checkbox"
             checked={guidelineRead}
             onChange={() => setGuidelineRead(!guidelineRead)}
           />
           &nbsp; I have read and understood the guidelines.
-        </label>
+        </label> */}
       </div>
 
       {/* ====================== START EXAM BUTTON ====================== */}
