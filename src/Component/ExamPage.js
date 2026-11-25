@@ -52,20 +52,68 @@ function ExamPage() {
 
 
 
-  const renderMath = (text) => {
-    if (!text) return "";
+  // const renderMath = (text) => {
+  //   if (!text) return "";
 
-    // latex keyword থাকলে math render করবে
-    const isLatex =
-      text.includes("\\frac") ||
-      text.includes("\\exp") ||
-      text.includes("\\left") ||
-      text.includes("\\right") ||
-      text.includes("^") ||
-      text.includes("_");
+  //   // latex keyword থাকলে math render করবে
+  //   const isLatex =
+  //     text.includes("\\frac") ||
+  //     text.includes("\\exp") ||
+  //     text.includes("\\left") ||
+  //     text.includes("\\right") ||
+  //     text.includes("^") ||
+  //     text.includes("_");
 
-    return isLatex ? <BlockMath math={text} /> : text;
-  };
+  //   return isLatex ? <BlockMath math={text} /> : text;
+  // };
+
+ 
+
+const renderMath = (text) => {
+  if (!text) return "";
+
+  const value = String(text);
+
+  // Match inline math \( ... \) and display math \[ ... \]
+  const mathRegex = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g;
+
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+  let key = 0;
+
+  while ((match = mathRegex.exec(value)) !== null) {
+    // Text before the formula
+    if (match.index > lastIndex) {
+      parts.push(value.slice(lastIndex, match.index));
+    }
+
+    // Inline formula: \( ... \)
+    if (match[1] !== undefined) {
+      parts.push(
+        <InlineMath key={key++} math={match[1]} />
+      );
+    }
+
+    // Display formula: \[ ... \]
+    else if (match[2] !== undefined) {
+      parts.push(
+        <BlockMath key={key++} math={match[2]} />
+      );
+    }
+
+    lastIndex = mathRegex.lastIndex;
+  }
+
+  // Remaining text after the last formula
+  if (lastIndex < value.length) {
+    parts.push(value.slice(lastIndex));
+  }
+
+  return parts.length > 0 ? parts : value;
+};
+
+
 
   const isImageUrl = (text) => {
     if (!text) return false;
