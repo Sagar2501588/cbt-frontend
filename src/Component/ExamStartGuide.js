@@ -92,8 +92,11 @@ function StudentDashboard() {
       return;             // ❌ Do NOT navigate
     }
 
+    console.log("Selected Exam ID:", examId);
+
     // Exam allowed → enter exam
-    navigate(`/exam/${activeExam.exam_id}`);
+    // navigate(`/exam/${activeExam.exam_id}`);
+    navigate(`/exam/${examId}`);
   };
 
 
@@ -103,12 +106,15 @@ function StudentDashboard() {
       <h2>Student Dashboard</h2>
 
       {/* Active Exam Info */}
-      <div className="exam-card">
-        <h3>{activeExam ? `Exam ID: ${activeExam.exam_id}` : "Loading active exam..."}</h3>
-        <p>
-          <strong>Status:</strong> Active Exam
-        </p>
-      </div>
+      
+{/* Active Exam Info */}
+<div className="exam-card">
+  <h3>Exam ID: {examId}</h3>
+  <p>
+    <strong>Status:</strong> Active Exam
+  </p>
+</div>
+
 
       {/* ====================== GUIDELINES BOX ====================== */}
       <div className="guideline-box">

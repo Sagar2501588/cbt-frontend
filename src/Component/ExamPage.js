@@ -110,7 +110,22 @@ const renderMath = (text) => {
     parts.push(value.slice(lastIndex));
   }
 
-  return parts.length > 0 ? parts : value;
+  
+if (parts.length > 0) {
+  return parts;
+}
+
+// Handle raw LaTeX without delimiters
+const hasRawLatex =
+  /\\text|\\alpha|\\lambda|\\mu|\\frac|\\sqrt|\\times|\\pi/.test(value) ||
+  /[_^]/.test(value);
+
+if (hasRawLatex) {
+  return <InlineMath math={value} />;
+}
+
+return value;
+
 };
 
 
