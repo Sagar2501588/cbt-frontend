@@ -345,6 +345,103 @@ export default function PortalHome() {
       </section>
 
 
+      {/* ================= GATE OFFICIAL LINKS ================= */}
+
+{/* ================= GATE RESOURCES & STUDENT REVIEW ================= */}
+<section className="gateReviewSection">
+
+  {/* LEFT SIDE - OFFICIAL LINKS */}
+  <div className="gateOfficialLinks">
+    <h2>Official Resources</h2>
+
+    <p>
+      Access important official websites for GATE preparation.
+    </p>
+
+    <div className="gateLinksGrid">
+
+      <a
+        href="https://gate2027.iitm.ac.in/"
+        target="_blank"
+        rel="noreferrer"
+        className="gateLinkCard"
+      >
+        <h3>GATE 2027 Official Website</h3>
+        <span>Visit Official Website ↗</span>
+      </a>
+
+      <a
+        href="https://goaps.iitm.ac.in/login"
+        target="_blank"
+        rel="noreferrer"
+        className="gateLinkCard"
+      >
+        <h3>GATE Registration</h3>
+        <span>Registration Portal ↗</span>
+      </a>
+
+      <a
+        href="https://drdo.gov.in/drdo/en/"
+        target="_blank"
+        rel="noreferrer"
+        className="gateLinkCard"
+      >
+        <h3>DRDO Official Website</h3>
+        <span>Visit DRDO ↗</span>
+      </a>
+
+      <a
+        href="https://www.isro.gov.in/"
+        target="_blank"
+        rel="noreferrer"
+        className="gateLinkCard"
+      >
+        <h3>ISRO Official Website</h3>
+        <span>Visit ISRO ↗</span>
+      </a>
+
+    </div>
+  </div>
+
+  {/* RIGHT SIDE - STUDENT REVIEW */}
+  <div className="studentReviewSection">
+    <h2>Student Review</h2>
+
+    <p>
+      Hear what our students say about their learning experience.
+    </p>
+
+    <a
+      href="https://youtu.be/oMhQdOH8t5c"
+      target="_blank"
+      rel="noreferrer"
+      className="studentReviewCard"
+    >
+      <div className="reviewThumbnail">
+        <img
+          src="https://img.youtube.com/vi/oMhQdOH8t5c/hqdefault.jpg"
+          alt="Student Review - Geomatics Galaxy"
+        />
+
+        <div className="reviewPlayButton">
+          ▶
+        </div>
+      </div>
+
+      <div className="reviewContent">
+        <h3>Student Experience & Review</h3>
+        <span>Watch on YouTube ↗</span>
+      </div>
+    </a>
+  </div>
+
+</section>
+
+
+
+      {/* ================= CONTACT ================= */}
+
+
       <section id="contact" className="contact">
         <h1 className="contactTitle">Get In Touch</h1>
         <p className="contactSubtitle">
@@ -430,36 +527,6 @@ export default function PortalHome() {
 
           </div>
 
-        </div>
-      </section>
-
-      {/* ================= GATE OFFICIAL LINKS ================= */}
-      <section className="gateLinksSection">
-        <h2>GATE Official Resources</h2>
-        <p>
-          Access the official GATE website and registration portal directly.
-        </p>
-
-        <div className="gateLinksGrid">
-          <a
-            href="https://gate2027.iitm.ac.in/"
-            target="_blank"
-            rel="noreferrer"
-            className="gateLinkCard"
-          >
-            <h3>GATE 2027 Official Website</h3>
-            {/* <span>gate2027.iitm.ac.in</span> */}
-          </a>
-
-          <a
-            href="https://goaps.iitm.ac.in/login"
-            target="_blank"
-            rel="noreferrer"
-            className="gateLinkCard"
-          >
-            <h3>GATE Registration</h3>
-            {/* <span>goaps.iitm.ac.in</span> */}
-          </a>
         </div>
       </section>
 

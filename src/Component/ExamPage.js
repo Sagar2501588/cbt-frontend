@@ -67,66 +67,66 @@ function ExamPage() {
   //   return isLatex ? <BlockMath math={text} /> : text;
   // };
 
- 
 
-const renderMath = (text) => {
-  if (!text) return "";
 
-  const value = String(text);
+  const renderMath = (text) => {
+    if (!text) return "";
 
-  // Match inline math \( ... \) and display math \[ ... \]
-  const mathRegex = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g;
+    const value = String(text);
 
-  const parts = [];
-  let lastIndex = 0;
-  let match;
-  let key = 0;
+    // Match inline math \( ... \) and display math \[ ... \]
+    const mathRegex = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g;
 
-  while ((match = mathRegex.exec(value)) !== null) {
-    // Text before the formula
-    if (match.index > lastIndex) {
-      parts.push(value.slice(lastIndex, match.index));
+    const parts = [];
+    let lastIndex = 0;
+    let match;
+    let key = 0;
+
+    while ((match = mathRegex.exec(value)) !== null) {
+      // Text before the formula
+      if (match.index > lastIndex) {
+        parts.push(value.slice(lastIndex, match.index));
+      }
+
+      // Inline formula: \( ... \)
+      if (match[1] !== undefined) {
+        parts.push(
+          <InlineMath key={key++} math={match[1]} />
+        );
+      }
+
+      // Display formula: \[ ... \]
+      else if (match[2] !== undefined) {
+        parts.push(
+          <BlockMath key={key++} math={match[2]} />
+        );
+      }
+
+      lastIndex = mathRegex.lastIndex;
     }
 
-    // Inline formula: \( ... \)
-    if (match[1] !== undefined) {
-      parts.push(
-        <InlineMath key={key++} math={match[1]} />
-      );
+    // Remaining text after the last formula
+    if (lastIndex < value.length) {
+      parts.push(value.slice(lastIndex));
     }
 
-    // Display formula: \[ ... \]
-    else if (match[2] !== undefined) {
-      parts.push(
-        <BlockMath key={key++} math={match[2]} />
-      );
+
+    if (parts.length > 0) {
+      return parts;
     }
 
-    lastIndex = mathRegex.lastIndex;
-  }
+    // Handle raw LaTeX without delimiters
+    const hasRawLatex =
+      /\\text|\\alpha|\\lambda|\\mu|\\frac|\\sqrt|\\times|\\pi/.test(value) ||
+      /[_^]/.test(value);
 
-  // Remaining text after the last formula
-  if (lastIndex < value.length) {
-    parts.push(value.slice(lastIndex));
-  }
+    if (hasRawLatex) {
+      return <InlineMath math={value} />;
+    }
 
-  
-if (parts.length > 0) {
-  return parts;
-}
+    return value;
 
-// Handle raw LaTeX without delimiters
-const hasRawLatex =
-  /\\text|\\alpha|\\lambda|\\mu|\\frac|\\sqrt|\\times|\\pi/.test(value) ||
-  /[_^]/.test(value);
-
-if (hasRawLatex) {
-  return <InlineMath math={value} />;
-}
-
-return value;
-
-};
+  };
 
 
 
