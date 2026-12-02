@@ -5,14 +5,18 @@ function PaymentPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const [price, setPrice] = useState(0);
-  const BASE_URL = "https://cbt-backend-production-a2f9.up.railway.app";
+  // const BASE_URL = "https://cbt-backend-production-a2f9.up.railway.app";
+  const BASE_URL = "https://api.geomaticsgalaxy.com";
 
   // ✅ Fetch course price (UI purpose)
   useEffect(() => {
     const fetchCourse = async () => {
       try {
+        // const res = await fetch(
+        //   `https://cbt-backend-production-a2f9.up.railway.app/course-details/${slug}`
+        // );
         const res = await fetch(
-          `https://cbt-backend-production-a2f9.up.railway.app/course-details/${slug}`
+          `${BASE_URL}/course-details/${slug}`
         );
         const data = await res.json();
 
@@ -54,7 +58,7 @@ function PaymentPage() {
     }
 
     try {
-      const orderRes = await fetch("https://cbt-backend-production-a2f9.up.railway.app/create-order", {
+      const orderRes = await fetch(`${BASE_URL}/create-order`, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -81,8 +85,11 @@ function PaymentPage() {
         order_id: orderData.order_id,
 
         handler: async function (response) {
+          // const verifyRes = await fetch(
+          //   "https://cbt-backend-production-a2f9.up.railway.app/verify-payment",
           const verifyRes = await fetch(
-            "https://cbt-backend-production-a2f9.up.railway.app/verify-payment",
+            `${BASE_URL}/verify-payment`,
+
             {
               method: "POST",
               headers: {

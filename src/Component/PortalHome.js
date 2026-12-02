@@ -13,6 +13,7 @@ import free from "../assets/free.jpeg";
 import planA from "../assets/Plan A.png";
 import planB from "../assets/Plan B.png";
 import mockTest from "../assets/Mock Test.png";
+import studyNotes from "../assets/StudyNotes.png";
 import { Link } from "react-router-dom";
 
 export default function PortalHome() {
@@ -341,101 +342,136 @@ export default function PortalHome() {
           </div>
 
 
+
+          {/* STUDY NOTES */}
+          <div className="card">
+            <div className="cardImage">
+              <img
+                src={studyNotes}
+                alt="GATE Geomatics Study Notes"
+              />
+            </div>
+
+            <div className="cardContent">
+              <h3>GATE Geomatics Study Notes</h3>
+
+              <p className="desc">
+                Get comprehensive study notes for GATE Geomatics
+                covering important concepts, formulas and
+                exam-oriented topics.
+              </p>
+
+              <p className="date">
+                Includes: Unit-Wise Notes + Important Formulas
+              </p>
+
+              <div className="cardFooter">
+                <span className="price">₹500</span>
+
+                <button
+                  onClick={() => handleBuy("gate-geomatics-study-notes")}
+                >
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+
+
         </div>
       </section>
 
 
       {/* ================= GATE OFFICIAL LINKS ================= */}
 
-{/* ================= GATE RESOURCES & STUDENT REVIEW ================= */}
-<section className="gateReviewSection">
+      {/* ================= GATE RESOURCES & STUDENT REVIEW ================= */}
+      <section className="gateReviewSection">
 
-  {/* LEFT SIDE - OFFICIAL LINKS */}
-  <div className="gateOfficialLinks">
-    <h2>Official Resources</h2>
+        {/* LEFT SIDE - OFFICIAL LINKS */}
+        <div className="gateOfficialLinks">
+          <h2>Official Resources</h2>
 
-    <p>
-      Access important official websites for GATE preparation.
-    </p>
+          <p>
+            Access important official websites for GATE preparation.
+          </p>
 
-    <div className="gateLinksGrid">
+          <div className="gateLinksGrid">
 
-      <a
-        href="https://gate2027.iitm.ac.in/"
-        target="_blank"
-        rel="noreferrer"
-        className="gateLinkCard"
-      >
-        <h3>GATE 2027 Official Website</h3>
-        <span>Visit Official Website ↗</span>
-      </a>
+            <a
+              href="https://gate2027.iitm.ac.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="gateLinkCard"
+            >
+              <h3>GATE 2027 Official Website</h3>
+              <span>Visit Official Website ↗</span>
+            </a>
 
-      <a
-        href="https://goaps.iitm.ac.in/login"
-        target="_blank"
-        rel="noreferrer"
-        className="gateLinkCard"
-      >
-        <h3>GATE Registration</h3>
-        <span>Registration Portal ↗</span>
-      </a>
+            <a
+              href="https://goaps.iitm.ac.in/login"
+              target="_blank"
+              rel="noreferrer"
+              className="gateLinkCard"
+            >
+              <h3>GATE Registration</h3>
+              <span>Registration Portal ↗</span>
+            </a>
 
-      <a
-        href="https://drdo.gov.in/drdo/en/"
-        target="_blank"
-        rel="noreferrer"
-        className="gateLinkCard"
-      >
-        <h3>DRDO Official Website</h3>
-        <span>Visit DRDO ↗</span>
-      </a>
+            <a
+              href="https://drdo.gov.in/drdo/en/"
+              target="_blank"
+              rel="noreferrer"
+              className="gateLinkCard"
+            >
+              <h3>DRDO Official Website</h3>
+              <span>Visit DRDO ↗</span>
+            </a>
 
-      <a
-        href="https://www.isro.gov.in/"
-        target="_blank"
-        rel="noreferrer"
-        className="gateLinkCard"
-      >
-        <h3>ISRO Official Website</h3>
-        <span>Visit ISRO ↗</span>
-      </a>
+            <a
+              href="https://www.isro.gov.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="gateLinkCard"
+            >
+              <h3>ISRO Official Website</h3>
+              <span>Visit ISRO ↗</span>
+            </a>
 
-    </div>
-  </div>
-
-  {/* RIGHT SIDE - STUDENT REVIEW */}
-  <div className="studentReviewSection">
-    <h2>Student Review</h2>
-
-    <p>
-      Hear what our students say about their learning experience.
-    </p>
-
-    <a
-      href="https://youtu.be/oMhQdOH8t5c"
-      target="_blank"
-      rel="noreferrer"
-      className="studentReviewCard"
-    >
-      <div className="reviewThumbnail">
-        <img
-          src="https://img.youtube.com/vi/oMhQdOH8t5c/hqdefault.jpg"
-          alt="Student Review - Geomatics Galaxy"
-        />
-
-        <div className="reviewPlayButton">
-          ▶
+          </div>
         </div>
-      </div>
 
-      <div className="reviewContent">
-        <h3>Student Experience & Review</h3>
-        <span>Watch on YouTube ↗</span>
-      </div>
-    </a>
-  </div>
 
-</section>
+        {/* RIGHT SIDE - STUDENT REVIEW */}
+        <div className="studentReviewSection">
+          <h2>Student Review</h2>
+
+          <p>
+            Hear what our students say about their learning experience.
+          </p>
+
+          <a
+            href="https://youtu.be/oMhQdOH8t5c"
+            target="_blank"
+            rel="noreferrer"
+            className="studentReviewCard"
+          >
+            <div className="reviewThumbnail">
+              <img
+                src="https://img.youtube.com/vi/oMhQdOH8t5c/hqdefault.jpg"
+                alt="Student Review - Geomatics Galaxy"
+              />
+            </div>
+
+            <div className="reviewContent">
+              <h3>Student Experience & Review</h3>
+              <span>Watch on YouTube ↗</span>
+            </div>
+          </a>
+        </div>
+
+
+      </section>
 
 
 
