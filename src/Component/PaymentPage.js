@@ -57,24 +57,44 @@ function PaymentPage() {
       return;
     }
 
+    // try {
+    //   const orderRes = await fetch(`${BASE_URL}/create-order`, {
+    //     method: "POST",
+    //     headers: {
+    //       "Content-Type": "application/x-www-form-urlencoded",
+    //     },
+    //     body: new URLSearchParams({
+    //       course_slug: slug,
+    //     }),
+    //   });
+
+    //   const orderData = await orderRes.json();
+    //   console.log(orderData);
+
+    //   if (!orderData.order_id) {
+    //     alert("Order creation failed");
+    //     return;
+    //   }
+
     try {
-      const orderRes = await fetch(`${BASE_URL}/create-order`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams({
-          course_slug: slug,
-        }),
-      });
+  const orderRes = await fetch(`${BASE_URL}/create-order`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({
+      course_slug: slug,
+    }),
+  });
 
-      const orderData = await orderRes.json();
-      console.log(orderData);
+  const orderData = await orderRes.json();
 
-      if (!orderData.order_id) {
-        alert("Order creation failed");
-        return;
-      }
+  console.log("ORDER RESPONSE:", orderData);
+
+  if (!orderRes.ok || !orderData.order_id) {
+    alert(orderData.error || "Order creation failed");
+    return;
+  }
 
       const options = {
         key: orderData.key,
