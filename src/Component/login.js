@@ -33,6 +33,26 @@ function Login() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+
+  const formatIndianMobile = (mobile) => {
+    let number = mobile.replace(/\D/g, "");
+
+    if (number.startsWith("91") && number.length === 12) {
+      return "+" + number;
+    }
+
+    if (number.startsWith("0") && number.length === 11) {
+      number = number.slice(1);
+    }
+
+    if (number.length === 10) {
+      return "+91" + number;
+    }
+
+    throw new Error("Please enter a valid 10-digit mobile number.");
+  };
+
+
   async function hashPassword(password) {
     const encoder = new TextEncoder();
     const data = encoder.encode(password);
@@ -55,9 +75,11 @@ function Login() {
 
     try {
       // ✅ FIX: mobile format correct করা
-      const formattedMobile = formData.mobile.trim().startsWith("+")
-        ? formData.mobile.trim()
-        : "+91" + formData.mobile.trim();
+      // const formattedMobile = formData.mobile.trim().startsWith("+")
+      //   ? formData.mobile.trim()
+      //   : "+91" + formData.mobile.trim();
+
+      const formattedMobile = formatIndianMobile(formData.mobile);
 
       const res = await fetch(`${API_BASE}/auth/send-otp`, {
         method: "POST",
@@ -98,9 +120,7 @@ function Login() {
 
     try {
       // ✅ FIX: mobile format correct করা (MOST IMPORTANT)
-      const formattedMobile = formData.mobile.trim().startsWith("+")
-        ? formData.mobile.trim()
-        : "+91" + formData.mobile.trim();
+      const formattedMobile = formatIndianMobile(formData.mobile);
 
       const res = await fetch(`${API_BASE}/auth/verify-mobile`, {
         method: "POST",
@@ -195,7 +215,7 @@ function Login() {
         },
         body: new URLSearchParams({
           name: formData.name,
-          mobile: formData.mobile,
+          mobile: formatIndianMobile(formData.mobile),
           email: formData.email,
           password: formData.password,
         }),
@@ -219,141 +239,143 @@ function Login() {
     setLoading(false);
   };
 
-return (
-  <div className="login-container">
+  return (
+    <div className="login-container">
 
-    {/* ONLY CENTER BOX */}
-    <div className="login-box">
+      {/* ONLY CENTER BOX */}
+      <div className="login-box">
 
-      <div className="login-icon">
-    <i className="fa fa-user"></i>
-  </div>
+        <div className="login-icon">
+          <i className="fa fa-user"></i>
+        </div>
 
-      <h2>{isLogin ? "Sign In" : "Create Account"}</h2>
+        <h2>{isLogin ? "Sign In" : "Create Account"}</h2>
 
-      {error && <p className="error-text">{error}</p>}
+        {error && <p className="error-text">{error}</p>}
 
-      {isLogin ? (
-        <form onSubmit={handleLogin}>
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
+        {isLogin ? (
+          <form onSubmit={handleLogin}>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
 
-          <button type="submit">
-            {loading ? "Logging in..." : "Sign In"}
-          </button>
-
-          <p className="toggle-text">
-            Forgot Password?{" "}
-            <span onClick={() => navigate("/forgot-password")}>
-              Reset here
-            </span>
-          </p>
-
-          <p className="toggle-text">
-            Don't have an account?{" "}
-            <span onClick={() => setIsLogin(false)}>Sign Up</span>
-          </p>
-        </form>
-      ) : (
-        <form onSubmit={handleRegister}>
-          <input
-            type="text"
-            name="mobile"
-            placeholder="Mobile"
-            value={formData.mobile}
-            onChange={handleChange}
-            required
-          />
-
-          {!otpSent && (
-            <button type="button" onClick={handleSendOtp}>
-              Send OTP
+            <button type="submit">
+              {loading ? "Logging in..." : "Sign In"}
             </button>
-          )}
 
-          {otpSent && !mobileVerified && (
-            <>
-              <input
-                type="text"
-                placeholder="Enter OTP"
-                value={otp}
-                onChange={(e) => setOtp(e.target.value)}
-              />
-              <button type="button" onClick={handleVerifyOtp}>
-                Verify OTP
+            <p className="toggle-text">
+              Forgot Password?{" "}
+              <span onClick={() => navigate("/forgot-password")}>
+                Reset here
+              </span>
+            </p>
+
+            <p className="toggle-text">
+              Don't have an account?{" "}
+              <span onClick={() => setIsLogin(false)}>Sign Up</span>
+            </p>
+          </form>
+        ) : (
+          <form onSubmit={handleRegister}>
+            <input
+              type="tel"
+              name="mobile"
+              placeholder="Enter 10 digit mobile number"
+              value={formData.mobile}
+              onChange={handleChange}
+              maxLength={10}
+              inputMode="numeric"
+              required
+            />
+
+            {!otpSent && (
+              <button type="button" onClick={handleSendOtp}>
+                Send OTP
               </button>
-            </>
-          )}
+            )}
 
-          {mobileVerified && (
-            <p style={{ color: "green" }}>Verified ✓</p>
-          )}
+            {otpSent && !mobileVerified && (
+              <>
+                <input
+                  type="text"
+                  placeholder="Enter OTP"
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                />
+                <button type="button" onClick={handleVerifyOtp}>
+                  Verify OTP
+                </button>
+              </>
+            )}
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
+            {mobileVerified && (
+              <p style={{ color: "green" }}>Verified ✓</p>
+            )}
 
-          <input
-            type="text"
-            name="name"
-            placeholder="Full Name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
+            <input
+              type="text"
+              name="name"
+              placeholder="Full Name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
 
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="Confirm Password"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            required
-          />
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
 
-          <button type="submit">
-            {loading ? "Creating..." : "Sign Up"}
-          </button>
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Confirm Password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              required
+            />
 
-          <p className="toggle-text">
-            Already have an account?{" "}
-            <span onClick={() => setIsLogin(true)}>Login</span>
-          </p>
-        </form>
-      )}
+            <button type="submit">
+              {loading ? "Creating..." : "Sign Up"}
+            </button>
 
+            <p className="toggle-text">
+              Already have an account?{" "}
+              <span onClick={() => setIsLogin(true)}>Login</span>
+            </p>
+          </form>
+        )}
+
+      </div>
     </div>
-  </div>
-);
+  );
 
 }
 
